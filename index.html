@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>沉默的遗产</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-size: 24px;
+  --bg: #f0ebe0;
+  --bg2: #e6e0d4;
+  --bg3: #ddd8cc;
+  --ink: #18160f;
+  --gold: #8a6d2c;
+  --gold2: #c4a44a;
+  --red: #9e3a2a;
+  --blue: #2a5f72;
+  --muted: rgba(24,22,15,.65);
+  --dim: rgba(24,22,15,.15);
+  --serif: 'Noto Serif SC', Georgia, '宋体', 'SimSun', 'STSong', serif;
+  --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', 'Heiti SC', Arial, sans-serif;
+}
+
+html, body {
+  min-height: 100vh;
+  background: #ccc7bc;
+  display: flex;
+  font-size: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--sans);
+}
+
+#A4 {
+  font-size: 18px;
+}
+
+h1 {
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.sub {
+  font-size: clamp(8px, 1.2vw, 12px);
+}
+
+.eyebrow {
+  font-size: 9px;
+}
+
+.ph {
+  font-size: 8px;
+}
+
+.sc .v {
+  font-size: clamp(16px, 2.4vw, 22px);
+}
+
+.sc .d, .sc .src {
+  font-size: 7px;
+}
+
+.dn-day, .dn-desc, .tn2, .td2, .pf-table th, .pf-table td, .ml-item {
+  font-size: 7-8px;
+}
+
+.quote {
+  font-size: 8px;
+}
+
+#tip {
+  font-size: 8px;
+}
+
+#A4 {
+  width: min(98vw, 1060px);
+  aspect-ratio: 1123/794;
+  background: var(--bg);
+  color: var(--ink);
+  position: fixed;
+  top: 0;
+  font-size: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 1fr;
+  box-shadow: 0 8px 50px rgba(0,0,0,.22);
+  border: 1px solid rgba(138,109,44,.2);
+  overflow: auto;
+  z-index: 100;
+}
+#hero {
+  position: relative;
+  height: 20%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg,#c8c2b2 0%,#d8d2c4 55%,var(--bg) 100%);
+}
+
+/* ── LEFT PANEL: hero + stats ── */
+#left{
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  border-right:1px solid rgba(138,109,44,.18);
+  position:relative;overflow:hidden;
+  z-index:2;
+}
+
+/* graveyard hero in left top */
+
+#cv-stones{position:absolute;inset:0;width:100%;height:100%}
+#cv-souls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:5}
+
+/* title area */
+#title-area{padding:2px 16px 8px;z-index:6;position:relative;flex-shrink:0}
+.eyebrow{font-size:7px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+h1{font-family:var(--serif);font-size:clamp(16px,2.4vw,22px);font-weight:400;line-height:1.15;color:var(--ink)}
+h1 em{color:var(--gold);font-style:italic}
+.sub{font-size:clamp(6px,.9vw,8px);color:var(--muted);line-height:1.7;margin-top:5px}
+
+/* live counter */
+#live-area{margin:0 16px 8px;padding:8px 10px;background:var(--dim);border:1px solid rgba(138,109,44,.15);flex-shrink:0}
+.live-label{font-size:6px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:2px}
+#live-num{font-size:clamp(18px,2.8vw,26px);color:var(--red);font-variant-numeric:tabular-nums;line-height:1;font-family:var(--serif)}
+.live-src{font-size:5.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* stat cards */
+#stats{flex:1;padding:0 16px 10px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.sc{background:var(--dim);border:1px solid rgba(138,109,44,.12);padding:7px 9px;transition:all .25s;cursor:default;flex:1}
+.sc:hover{background:rgba(138,109,44,.12);border-color:rgba(138,109,44,.35)}
+.sc .v{font-family:var(--serif);font-size:clamp(13px,1.9vw,18px);font-weight:400;line-height:1}
+.sc .v.gold{color:var(--gold)}.sc .v.red{color:var(--red)}.sc .v.dim{color:rgba(24,22,15,.28)}
+.sc .d{font-size:6.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.sc .src{font-size:5px;color:rgba(138,109,44,.5);margin-top:1px}
+
+/* ── RIGHT PANEL: 3 rows ── */
+#right{display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);overflow:hidden}
+
+/* Row 1: timeline */
+#row-tl{padding:10px 14px 8px;border-bottom:1px solid rgba(138,109,44,.15);background:var(--bg2)}
+.ph{font-size:6.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding-bottom:4px;border-bottom:1px solid rgba(138,109,44,.2);margin-bottom:7px}
+
+/* timeline nodes */
+.tl-wrap{position:relative;height:44px;margin:0 4px}
+.tl-spine{position:absolute;top:18px;left:0;right:0;height:1px;background:rgba(138,109,44,.2)}
+.tl-prog{position:absolute;top:18px;left:0;height:1.5px;background:var(--gold2);width:0;transition:width 2s cubic-bezier(.16,1,.3,1)}
+.tl-nodes{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.tl-node{display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
+.tl-pip{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(138,109,44,.3);background:var(--bg2);z-index:2;transition:all .35s}
+.tl-node.lit .tl-pip,.tl-node:hover .tl-pip{border-color:var(--gold2);background:var(--gold2);box-shadow:0 0 7px rgba(196,164,74,.5)}
+.tl-node.crit .tl-pip{border-color:var(--red)!important;background:var(--red)!important;box-shadow:0 0 9px rgba(158,58,42,.55)!important}
+.tl-yr{font-size:6.5px;color:var(--muted);position:absolute;top:calc(100% + 3px);white-space:nowrap;font-family:var(--sans);transition:color .3s}
+.tl-node.lit .tl-yr,.tl-node:hover .tl-yr{color:var(--gold)}
+.tl-node.crit .tl-yr{color:var(--red)!important}
+.tl-val{font-size:6.5px;color:transparent;position:absolute;bottom:calc(100% + 3px);white-space:nowrap;transition:color .4s;font-family:var(--serif);font-weight:500}
+.tl-node.lit .tl-val,.tl-node:hover .tl-val{color:var(--ink)}
+.tl-node.crit .tl-val{color:var(--red)!important}
+.tl-caption{font-size:5.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+/* line chart */
+#cv-tl{width:100%;display:block;border:1px solid rgba(138,109,44,.12);background:rgba(24,22,15,.02);cursor:crosshair}
+
+/* Row 2: map + platform */
+#row-mid{display:grid;grid-template-columns:1fr 200px;gap:1px;background:rgba(138,109,44,.15);overflow:hidden}
+#map-panel{background:var(--bg);padding:8px 12px;display:flex;flex-direction:column;overflow:hidden}
+#cv-map{width:100%;display:block;flex:1;cursor:crosshair}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ml-item{display:flex;align-items:center;gap:3px;font-size:6px;color:var(--muted)}
+.ml-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+#pf-panel{background:var(--bg2);padding:8px 10px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.pf-table{width:100%;border-collapse:collapse;font-size:6.5px}
+.pf-table th{color:var(--gold);font-weight:400;text-align:left;padding:2px 1px;border-bottom:1px solid rgba(138,109,44,.18);letter-spacing:.05em}
+.pf-table td{padding:3.5px 1px;border-bottom:1px solid rgba(24,22,15,.04);color:var(--muted);vertical-align:middle}
+.pf-table td:first-child{color:var(--ink);font-size:7px}
+.bw{height:3.5px;background:rgba(24,22,15,.08);border-radius:2px;overflow:hidden;width:52px}
+.bf{height:100%;border-radius:2px;width:0;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.tag{font-size:5.5px;padding:1px 4px;border-radius:2px;white-space:nowrap}
+.tg{background:rgba(138,109,44,.14);color:var(--gold)}
+.tr{background:rgba(158,58,42,.12);color:var(--red)}
+
+/* Row 3: dead-tl + who-owns + trace + ethics */
+#row-bot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(138,109,44,.15);flex-shrink:0}
+#bot-dead{background:var(--bg2);padding:8px 12px}
+#bot-own{background:var(--bg);padding:8px 10px}
+#bot-trace{background:var(--bg2);padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+
+/* dead account mini timeline */
+.dead-track{position:relative;margin:8px 4px 14px}
+.dead-spine{position:absolute;top:4px;left:0;right:0;height:1px;background:rgba(138,109,44,.18)}
+.dead-nodes{display:flex;justify-content:space-between;position:relative}
+.dn{display:flex;flex-direction:column;align-items:center;flex:1;cursor:default}
+.dn-pip{width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(138,109,44,.28);background:var(--bg2);z-index:2;margin-bottom:3px;transition:all .4s}
+.dn-day{font-size:6px;color:var(--gold);margin-bottom:2px}
+.dn-desc{font-size:5.5px;color:var(--muted);text-align:center;line-height:1.45}
+
+/* who owns */
+.own-center{background:rgba(138,109,44,.1);border:1px solid rgba(138,109,44,.28);padding:6px 8px;text-align:center;margin-bottom:5px}
+.own-icon{font-size:14px}.own-name{font-size:7px;color:var(--ink);margin-top:2px;font-weight:500}
+.own-desc{font-size:5.5px;color:var(--muted);margin-top:1px;line-height:1.45}
+.own-row{display:flex;gap:4px}
+.own-sm{flex:1;background:var(--dim);border:1px solid rgba(138,109,44,.1);padding:5px 4px;text-align:center;font-size:5.5px}
+.own-sm .oi{font-size:10px}.own-sm .on{font-size:6.5px;color:var(--ink);margin:1px 0}
+.own-sm .od{color:var(--muted);line-height:1.4}
+
+/* trace */
+.ts{display:flex;gap:5px;padding:4px 5px;border:1px solid rgba(138,109,44,.1);transition:all .25s;cursor:default;margin-bottom:2px}
+.ts:hover{border-color:var(--gold2);background:rgba(138,109,44,.08)}
+.tl2{font-size:11px;color:var(--gold);font-family:var(--serif);flex-shrink:0;width:9px;line-height:1.2}
+.tn2{font-size:6.5px;color:var(--ink);margin-bottom:1px}
+.td2{font-size:5.5px;color:var(--muted);line-height:1.45}
+
+/* footer */
+#footer{grid-column:1/-1;padding:5px 16px;border-top:1px solid rgba(138,109,44,.18);background:var(--bg3);display:flex;justify-content:space-between;align-items:center}
+.ft{font-size:5px;color:rgba(24,22,15,.28);line-height:1.7}
+
+/* quote */
+.quote{border-left:2px solid var(--gold2);padding:4px 7px;font-family:var(--serif);font-size:6.5px;color:var(--muted);font-style:italic;line-height:1.6;background:rgba(138,109,44,.06);margin-top:4px}
+
+#tip{position:absolute;background:rgba(20,18,12,.92);border:1px solid rgba(196,164,74,.4);padding:5px 9px;font-size:7px;color:#f0ece0;pointer-events:none;display:none;z-index:999;line-height:1.65;max-width:160px;font-family:var(--sans);white-space:pre-line}
+</style>
+</head>
+<body>
+<div id="A4">
+<div id="tip"></div>
+
+<!-- ═══ LEFT ═══ -->
+<div id="left">
+  <div id="hero">
+    <canvas id="cv-stones"></canvas>
+    <canvas id="cv-souls"></canvas>
+  </div>
+  <div id="title-area">
+    <div class="eyebrow">Digital Remains · Platform Power · Social Inequality</div>
+    <h1>你死后，<em>你的数据</em>归谁？</h1>
+    <p class="sub">每天约 8,000 名社交媒体用户离世，他们的照片、消息、关系网络仍活在平台服务器里——牛津大学预测：到 2070 年，Facebook 上死者账号将首次超越生者。</p>
+  </div>
+  <div id="live-area">
+    <div class="live-label">▸ 自页面加载新增数字遗骸（实时估算）</div>
+    <div id="live-num">0</div>
+    <div class="live-src">基于全球每日约 8,000 人离世 ÷ 86,400 秒 = 0.0926/秒 · 来源：OII 2019</div>
+  </div>
+  <div id="stats">
+    <div class="sc"><div class="v gold">8,000</div><div class="d">每日离世的社交媒体用户（全球估算）</div><div class="src">ExpressVPN Research 2024</div></div>
+    <div class="sc"><div class="v red">2070</div><div class="d">死者账号首次超过生者（保守情景临界年）</div><div class="src">OII · Öhman & Watson 2019</div></div>
+    <div class="sc"><div class="v">14亿—49亿</div><div class="d">2100年Facebook死亡账号预测规模区间</div><div class="src">OII 保守—高增长情景</div></div>
+    <div class="sc"><div class="v dim">90%+</div><div class="d">用户从未设置遗产联系人或数字遗嘱</div></div>
+    <div class="quote">"死亡终止了生命，但没有终止数据劳动。"</div>
+  </div>
+</div>
+
+<!-- ═══ RIGHT ═══ -->
+<div id="right">
+
+  <!-- ROW 1: Timeline -->
+  <div id="row-tl">
+    <div class="ph">死亡账号增长预测时间轴 2026—2100（单位：十亿账号）</div>
+    <div class="tl-wrap">
+      <div class="tl-spine"></div>
+      <div class="tl-prog" id="tl-prog"></div>
+      <div class="tl-nodes">
+        <div class="tl-node" onmouseenter="tlHov(0)"><div class="tl-val">今日起点</div><div class="tl-pip"></div><div class="tl-yr">2026</div></div>
+        <div class="tl-node" onmouseenter="tlHov(1)"><div class="tl-val">~4.5亿</div><div class="tl-pip"></div><div class="tl-yr">2040</div></div>
+        <div class="tl-node" onmouseenter="tlHov(2)"><div class="tl-val">突破 10亿</div><div class="tl-pip"></div><div class="tl-yr">2050</div></div>
+        <div class="tl-node crit" onmouseenter="tlHov(3)"><div class="tl-val">★ 临界点</div><div class="tl-pip"></div><div class="tl-yr">2070</div></div>
+        <div class="tl-node" onmouseenter="tlHov(4)"><div class="tl-val">14亿—49亿</div><div class="tl-pip"></div><div class="tl-yr">2100</div></div>
+      </div>
+    </div>
+    <canvas id="cv-tl" height="90"></canvas>
+    <div class="tl-caption">
+      实线 = 保守情景 · 虚线 = 高增长情景 · 红色竖线 = 2070 临界点 · 来源：Öhman & Watson (2019). <em>Big Data &amp; Society</em>. Oxford Internet Institute
+    </div>
+  </div>
+
+  <!-- ROW 2: Map + Platform -->
+  <div id="row-mid">
+    <div id="map-panel">
+      <div class="ph">2100年死亡账号全球分布预测（气泡大小 = 规模，颜色深度 = 法律保护薄弱程度）</div>
+      <canvas id="cv-map"></canvas>
+      <div class="map-legend">
+        <div class="ml-item"><div class="ml-dot" style="background:rgba(138,109,44,.85)"></div>亚洲 44% · 法律几乎空白</div>
+        <div class="ml-item"><div class="ml-dot" style="background:rgba(80,140,85,.8)"></div>非洲 28% · 立法严重滞后</div>
+        <div class="ml-item"><div class="ml-dot" style="background:rgba(42,95,114,.75)"></div>欧洲 16% · GDPR适用模糊</div>
+        <div class="ml-item"><div class="ml-dot" style="background:rgba(158,58,42,.72)"></div>北美 12% · 部分州有遗产法</div>
+      </div>
+    </div>
+    <div id="pf-panel">
+      <div class="ph">平台遗产政策对比</div>
+      <table class="pf-table">
+        <thead><tr><th>平台</th><th>完善度</th><th>风险</th></tr></thead>
+        <tbody>
+          <tr><td>Facebook</td><td><div class="bw"><div class="bf" data-w="82" style="background:#8a6d2c"></div></div></td><td><span class="tag tg">中</span></td></tr>
+          <tr><td>Instagram</td><td><div class="bw"><div class="bf" data-w="52" style="background:#5a8a5a"></div></div></td><td><span class="tag tg">中</span></td></tr>
+          <tr><td>X/Twitter</td><td><div class="bw"><div class="bf" data-w="28" style="background:#8a6a2a"></div></div></td><td><span class="tag tr">高</span></td></tr>
+          <tr><td>TikTok</td><td><div class="bw"><div class="bf" data-w="18" style="background:#8a3a2a"></div></div></td><td><span class="tag tr">高</span></td></tr>
+          <tr><td>微信</td><td><div class="bw"><div class="bf" data-w="5" style="background:#6a2a2a"></div></div></td><td><span class="tag tr">极高</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:6px;color:var(--muted);margin-top:5px;line-height:1.65">
+        多数国家<strong style="color:var(--ink)">无数字遗嘱法律地位</strong>。GDPR 死后适用模糊；中国、印度等主要大国<span style="color:var(--gold)">数字遗产立法几乎空白</span>，却将贡献 2100 年全球约 72% 的死亡账号。
+      </div>
+      <div style="margin-top:auto;font-size:5.5px;color:rgba(24,22,15,.25);line-height:1.6;border-top:1px solid rgba(138,109,44,.12);padding-top:5px">
+        <strong style="color:var(--gold)">核心论点</strong><br>
+        平台以"服务协议"为名，在用户死后继续将行为数据用于广告投放、算法训练与AI人格重建——家属无知情权，也无拒绝权。<span style="color:var(--gold)">数字记忆的所有权，应属于人，而非算法。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Dead TL + Who Owns + TRACE -->
+  <div id="row-bot">
+    <div id="bot-dead">
+      <div class="ph">一个账号的死后命运</div>
+      <div class="dead-track">
+        <div class="dead-spine"></div>
+        <div class="dead-nodes">
+          <div class="dn"><div class="dn-pip" id="dn0"></div><div class="dn-day">Day 0</div><div class="dn-desc">用户离世<br>账号仍在线</div></div>
+          <div class="dn"><div class="dn-pip" id="dn1"></div><div class="dn-day">Day 30</div><div class="dn-desc">生日提醒<br>推送给好友</div></div>
+          <div class="dn"><div class="dn-pip" id="dn2"></div><div class="dn-day">Day 180</div><div class="dn-desc">数据纳入<br>AI训练集</div></div>
+          <div class="dn"><div class="dn-pip" id="dn3"></div><div class="dn-day" style="color:var(--red)">Year 1+</div><div class="dn-desc">广告系统<br>仍在投放</div></div>
+        </div>
+      </div>
+      <div style="font-size:6px;color:var(--muted);line-height:1.65;margin-top:4px">
+        <strong style="color:var(--ink)">谁拥有你死后的数据？</strong><br>
+        平台用户协议规定账号"个人不可转让"，家属无访问权；行为数据可能继续用于广告与AI训练；广告商仍可触达"死亡账号"受众。
+      </div>
+      <div class="quote" style="margin-top:6px">"数字记忆的所有权，应当属于人，而非算法。"</div>
+    </div>
+
+    <div id="bot-own">
+      <div class="ph">TRACE 框架——从追踪到赋能</div>
+      <div class="ts"><div class="tl2">T</div><div><div class="tn2">Tracking · 追踪</div><div class="td2">追踪死者账号在平台算法、广告系统与AI训练集中的扩散路径</div></div></div>
+      <div class="ts"><div class="tl2">R</div><div><div class="tn2">Reflection · 反思</div><div class="td2">数字遗骸所有权归属——平台、继承人还是逝者本身？</div></div></div>
+      <div class="ts"><div class="tl2">A</div><div><div class="tn2">Action · 行动</div><div class="td2">呼吁立法建立具法律效力的"数字遗嘱"制度</div></div></div>
+      <div class="ts"><div class="tl2">C</div><div><div class="tn2">Collaboration · 合作</div><div class="td2">跨国协作构建国际数字遗产保护框架</div></div></div>
+      <div class="ts"><div class="tl2">E</div><div><div class="tn2">Empowerment · 赋能</div><div class="td2">让每个用户都能平等决定自己死后的数字命运</div></div></div>
+    </div>
+
+    <div id="bot-trace" style="background:var(--bg3)">
+      <div class="ph">数字不平等——"被记住"是一种特权</div>
+      <div style="font-size:6px;color:var(--muted);line-height:1.72;flex:1">
+        <strong style="color:var(--ink)">付费云存储、数字律师</strong>——能够决定自己数字命运的权利，正在成为新型阶层分化的指标。<br><br>
+        当 <span style="color:var(--gold);font-weight:500">44%</span> 的数字遗骸来自<span style="color:var(--gold)">亚洲</span>，却受到最少的法律保护；当 <span style="color:var(--gold);font-weight:500">28%</span> 来自<span style="color:var(--gold)">非洲</span>，这些地区的数字立法几乎为零。<br><br>
+        这不仅是隐私问题，更是<strong style="color:var(--ink)">权力问题</strong>：谁有权定义一个人死后在数字世界的存在方式？<br><br>
+        <span style="color:var(--red)">信息管理的终极命题：数字记忆的所有权，应当属于人，而非算法。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer">
+    <div class="ft">数据来源 · Öhman & Watson (2019). <em>Big Data & Society</em>. Oxford Internet Institute · Harbinja et al. (2024). <em>Int'l Review of Law, Computers & Technology</em> · ExpressVPN Research (2024). Rise of Deceased Social Media Accounts</div>
+
+  </div>
+</div><!-- /right -->
+
+</div><!-- /A4 -->
+
+<script>
+const A4=document.getElementById('A4'),tip=document.getElementById('tip');
+const T0=Date.now();
+setInterval(()=>document.getElementById('live-num').textContent=Math.round((Date.now()-T0)/1000*8000/86400).toLocaleString(),600);
+
+/* ── TOMBSTONES ── */
+(()=>{
+  const cvS=document.getElementById('cv-stones'),cvSo=document.getElementById('cv-souls');
+  let W,H,stones=[],souls=[];
+  const mkSoul=()=>({x:Math.random(),y:.85+Math.random()*.15,vx:(Math.random()-.5)*.05,vy:.06+Math.random()*.14,r:.4+Math.random()*1.1,a:.06+Math.random()*.14,col:Math.random()>.5?'rgba(138,109,44,.55)':'rgba(42,95,114,.45)'});
+  function build(){
+    stones=[];souls=Array.from({length:35},mkSoul);
+    const hero=document.getElementById('hero');
+    const cols=Math.max(8,Math.floor(W/38)),rows=3;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      if(Math.random()>.52) continue;
+      const x=(c+.5+(Math.random()-.5)*.5)*(W/cols);
+      const y=hero.offsetHeight*(.38+r*.17)+(Math.random()-.5)*8;
+      const hw=5+Math.random()*8,hh=hw*(1.5+Math.random()*.5);
+      stones.push({x,y,hw,hh,dead:Math.random()>.4,rip:Math.random()>.62,phase:Math.random()*Math.PI*2});
+    }
+  }
+  const resize=()=>{W=cvS.width=cvSo.width=cvS.offsetWidth;H=cvS.height=cvSo.height=cvS.offsetHeight;build()};
+  function drawS(t){
+    if(!cvS.isConnected) return;
+    const ctx=cvS.getContext('2d');ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(100,90,70,.12)';ctx.lineWidth=.5;
+    ctx.beginPath();ctx.moveTo(0,H*.9);ctx.lineTo(W,H*.9);ctx.stroke();
+    stones.forEach(s=>{
+      const f=.5+.5*Math.sin(t/2800+s.phase);
+      ctx.save();ctx.globalAlpha=(s.dead?.07:.14)*f;
+      ctx.fillStyle=s.dead?'rgba(205,200,188,.88)':'rgba(218,212,198,.92)';
+      ctx.strokeStyle=s.dead?'rgba(95,88,72,.55)':'rgba(115,96,58,.8)';
+      ctx.lineWidth=.55;
+      ctx.beginPath();
+      ctx.moveTo(s.x-s.hw,s.y);ctx.lineTo(s.x-s.hw,s.y-s.hh+s.hw);
+      ctx.arc(s.x,s.y-s.hh+s.hw,s.hw,Math.PI,0);
+      ctx.lineTo(s.x+s.hw,s.y);ctx.closePath();ctx.fill();ctx.stroke();
+      if(s.rip&&s.hw>6){ctx.globalAlpha=.22*f;ctx.fillStyle='rgba(70,62,48,.9)';
+        ctx.font=`${Math.round(s.hw*.42)}px serif`;ctx.textAlign='center';ctx.fillText('RIP',s.x,s.y-s.hh*.45);}
+      if(s.dead&&s.hw>6){ctx.globalAlpha=.16*f;ctx.strokeStyle='rgba(70,62,48,.6)';ctx.lineWidth=.45;
+        const cy=s.y-s.hh*.6;ctx.beginPath();ctx.moveTo(s.x,cy-3.5);ctx.lineTo(s.x,cy+3.5);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(s.x-2.5,cy);ctx.lineTo(s.x+2.5,cy);ctx.stroke();}
+      ctx.restore();
+    });
+    requestAnimationFrame(drawS);
+  }
+  function drawSo(){
+    if(!cvSo.isConnected) return;
+    const ctx=cvSo.getContext('2d');ctx.clearRect(0,0,W,H);
+    souls.forEach(s=>{
+      s.x+=s.vx/W;s.y-=s.vy/H;
+      if(s.y<-.04) Object.assign(s,mkSoul(),{x:Math.random()});
+      ctx.globalAlpha=s.a*(s.y<.18?(s.y/.18):1);
+      ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;requestAnimationFrame(drawSo);
+  }
+  new ResizeObserver(resize).observe(document.getElementById('hero'));
+  resize();requestAnimationFrame(drawS);requestAnimationFrame(drawSo);
+})();
+
+/* ── TIMELINE ANIM ── */
+(()=>{
+  const nodes=[...document.querySelectorAll('.tl-node')];
+  const prog=document.getElementById('tl-prog');
+  let cur=0,timer=null;
+  function activate(i){nodes.forEach((n,j)=>j<=i?n.classList.add('lit'):n.classList.remove('lit'));prog.style.width=(i/(nodes.length-1)*100)+'%';}
+  function autoplay(){timer=setInterval(()=>{activate(cur);cur=(cur+1)%nodes.length;if(cur===0){clearInterval(timer);setTimeout(()=>{activate(0);cur=1;autoplay();},1000);}},650);}
+  const obs=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){setTimeout(autoplay,500);obs.disconnect();}});},{threshold:.3});
+  obs.observe(document.getElementById('row-tl'));
+  nodes.forEach((n,i)=>n.addEventListener('mouseenter',()=>{clearInterval(timer);activate(i);}));
+})();
+function tlHov(i){} // bound inline
+
+/* ── DEAD ACCOUNT TIMELINE ── */
+// 动画已禁用，保留静态展示
+// (() => {
+//   const pips=['dn0','dn1','dn2','dn3'];let i=0;
+//   function step(){if(i<pips.length){document.getElementById(pips[i]).style.cssText+='border-color:#c4a44a;background:#c4a44a;box-shadow:0 0 6px rgba(196,164,74,.45)';i++;setTimeout(step,450);}}
+//   const obs=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){setTimeout(step,700);obs.disconnect();}});},{threshold:.4});
+//   obs.observe(document.getElementById('bot-dead'));
+// })();
+
+/* ── PLATFORM BARS ── */
+setTimeout(()=>document.querySelectorAll('.bf').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120)),800);
+
+/* ── LINE CHART ── */
+(()=>{
+  const cv=document.getElementById('cv-tl');let W,H,hx=-1;
+  const pts=[[2026,.05,.05],[2030,.12,.22],[2040,.45,1.2],[2050,.9,2.8],[2060,1.8,5.5],[2070,3.2,9],[2080,5,13],[2090,6.5,16.5],[2100,8,19]];
+  const xP=yr=>(yr-2026)/(2100-2026)*W, yP=v=>H-4-(v/22)*(H-10);
+
+  function resize(){ 
+    W=cv.offsetWidth; 
+    H=90; // 固定高度
+    cv.width=W; 
+    cv.height=H; 
+    draw();
+  }
+
+  function draw(){
+    const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);
+
+    // 背景横线
+    ctx.strokeStyle='rgba(138,109,44,.1)';ctx.lineWidth=.5;
+    [0,5,10,15,20].forEach(v=>{
+      const y=yP(v);
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+      ctx.fillStyle='rgba(138,109,44,.45)';
+      ctx.font='5.5px sans-serif';
+      ctx.textAlign='left';
+      ctx.fillText(v+'B',2,y-1.5);
+    });
+
+    // 竖线年份
+    [2026,2050,2070,2100].forEach(yr=>{
+      const x=xP(yr);
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+      ctx.fillStyle='rgba(138,109,44,.45)';
+      ctx.font='5.5px sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText(yr,x,H-1);
+    });
+
+    // band 区域
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xP(p[0]),yP(p[1])):ctx.moveTo(xP(p[0]),yP(p[1])));
+    pts.slice().reverse().forEach(p=>ctx.lineTo(xP(p[0]),yP(p[2])));ctx.closePath();
+    ctx.fillStyle='rgba(138,109,44,.07)';ctx.fill();
+
+    // dashed high
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xP(p[0]),yP(p[2])):ctx.moveTo(xP(p[0]),yP(p[2])));
+    ctx.strokeStyle='rgba(138,109,44,.22)';ctx.lineWidth=.8;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+
+    // solid low
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xP(p[0]),yP(p[1])):ctx.moveTo(xP(p[0]),yP(p[1])));
+    ctx.strokeStyle='rgba(138,109,44,.65)';ctx.lineWidth=1.3;ctx.stroke();
+
+    // 2070 临界点
+    const x70=xP(2070);ctx.strokeStyle='rgba(158,58,42,.5)';ctx.lineWidth=.8;ctx.setLineDash([2,3]);
+    ctx.beginPath();ctx.moveTo(x70,0);ctx.lineTo(x70,H);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(158,58,42,.8)';ctx.font='bold 6px sans-serif';ctx.textAlign='center';
+    ctx.fillText('临界 2070',x70,8);
+
+    // 数据点
+    pts.forEach(p=>{
+      const near=hx>0&&Math.abs(xP(p[0])-hx)<14;
+      ctx.beginPath();ctx.arc(xP(p[0]),yP(p[1]),near?3.5:2,0,Math.PI*2);
+      ctx.fillStyle=near?'#8a6d2c':'rgba(138,109,44,.5)';ctx.fill();
+    });
+
+    // 鼠标 hover tooltip
+    if(hx>0&&hx<W){
+      const near=pts.reduce((a,b)=>Math.abs(xP(a[0])-hx)<Math.abs(xP(b[0])-hx)?a:b);
+      const r=cv.getBoundingClientRect(),ar=A4.getBoundingClientRect();
+      tip.style.display='block';
+      tip.style.left=(r.left-ar.left+hx+5)+'px';
+      tip.style.top=(r.top-ar.top+yP(near[1])-8)+'px';
+      tip.textContent=`${near[0]}年\n保守：${near[1]}B 账号\n乐观：${near[2]}B 账号`;
+    } else tip.style.display='none';
+  }
+
+  cv.addEventListener('mousemove',e=>{
+    const r=cv.getBoundingClientRect();
+    hx=(e.clientX-r.left)*(W/r.width);
+    draw();
+  });
+  cv.addEventListener('mouseleave',()=>{hx=-1;draw();tip.style.display='none';});
+
+  new ResizeObserver(resize).observe(cv);
+  resize();
+})();
+
+/* ── WORLD MAP with real SVG paths ── */
+(()=>{
+  const cv=document.getElementById('cv-map');
+  let W,H,hov=-1,animP=0,ready=false;
+
+  // Simplified but geographically accurate continent outlines (normalized 0-1)
+  const lands=[
+    // North America
+    {pts:[[.055,.13],[.08,.09],[.13,.07],[.19,.06],[.24,.09],[.27,.14],[.28,.2],[.27,.28],[.24,.36],[.22,.42],[.2,.46],[.17,.44],[.13,.38],[.09,.3],[.06,.22]]},
+    // South America
+    {pts:[[.2,.46],[.24,.44],[.28,.46],[.3,.52],[.31,.6],[.29,.7],[.26,.8],[.22,.87],[.18,.84],[.16,.74],[.15,.6],[.16,.52]]},
+    // Europe
+    {pts:[[.42,.09],[.46,.07],[.5,.07],[.54,.09],[.56,.13],[.54,.18],[.52,.22],[.49,.24],[.46,.22],[.43,.18],[.41,.14]]},
+    // Africa
+    {pts:[[.42,.22],[.46,.2],[.52,.2],[.56,.22],[.58,.3],[.57,.42],[.55,.55],[.53,.67],[.5,.78],[.46,.82],[.42,.78],[.39,.66],[.38,.52],[.39,.38],[.41,.28]]},
+    // Asia (main)
+    {pts:[[.54,.07],[.6,.05],[.68,.06],[.76,.08],[.84,.1],[.9,.14],[.93,.2],[.91,.3],[.86,.38],[.8,.44],[.74,.48],[.68,.46],[.62,.42],[.57,.35],[.55,.25],[.55,.15]]},
+    // Southeast Asia / Indonesia simplified
+    {pts:[[.74,.48],[.78,.46],[.82,.48],[.84,.52],[.82,.56],[.78,.55],[.75,.52]]},
+    // Australia
+    {pts:[[.78,.58],[.84,.55],[.9,.56],[.93,.62],[.92,.7],[.87,.76],[.81,.76],[.77,.7],[.76,.63]]},
+    // Japan
+    {pts:[[.87,.18],[.89,.16],[.91,.17],[.9,.2],[.88,.2]]},
+    // UK
+    {pts:[[.44,.11],[.45,.09],[.46,.1],[.45,.13]]},
+    // Greenland
+    {pts:[[.24,.03],[.28,.01],[.33,.02],[.34,.07],[.3,.1],[.25,.09]]},
+  ];
+
+  const bubbles=[
+    {name:'亚洲',pct:.44,cx:.72,cy:.28,c:'rgba(138,109,44,.78)',note:'占比 44%\n法律几乎空白\n将贡献最多数字遗骸'},
+    {name:'非洲',pct:.28,cx:.48,cy:.5,c:'rgba(80,140,85,.75)',note:'占比 28%\n互联网快速普及\n立法严重滞后'},
+    {name:'欧洲',pct:.16,cx:.48,cy:.15,c:'rgba(42,95,114,.72)',note:'占比 16%\nGDPR死后适用模糊\n部分国家有数字遗嘱'},
+    {name:'北美',pct:.12,cx:.18,cy:.28,c:'rgba(158,58,42,.7)',note:'占比 12%\n部分州有数字遗产法\n平台政策仍优先'},
+  ];
+
+  function resize(){W=cv.offsetWidth;H=cv.offsetHeight||180;cv.width=W*2;cv.height=H*2;cv.style.width=W+'px';cv.style.height=H+'px';}
+
+  function drawMap(){
+    if(!cv.isConnected) return;
+    animP=Math.min(1,animP+.02);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(2,0,0,2,0,0);
+    ctx.clearRect(0,0,W,H);
+    // ocean
+    ctx.fillStyle='rgba(42,95,114,.06)';ctx.fillRect(0,0,W,H);
+    // grid lines (lat/lon hints)
+    ctx.strokeStyle='rgba(138,109,44,.06)';ctx.lineWidth=.4;
+    for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(W*i/4,0);ctx.lineTo(W*i/4,H);ctx.stroke();}
+    for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(0,H*i/3);ctx.lineTo(W,H*i/3);ctx.stroke();}
+    // land
+    lands.forEach(land=>{
+      ctx.beginPath();
+      land.pts.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));
+      ctx.closePath();
+      ctx.fillStyle='rgba(196,184,158,.55)';ctx.fill();
+      ctx.strokeStyle='rgba(138,109,44,.35)';ctx.lineWidth=.5;ctx.stroke();
+    });
+    // bubbles
+    const maxR=Math.min(W,H)*.16;
+    bubbles.forEach((b,i)=>{
+      const r=Math.sqrt(b.pct)*maxR*animP,h=hov===i;
+      ctx.beginPath();ctx.arc(b.cx*W,b.cy*H,r*(h?1.1:1),0,Math.PI*2);
+      ctx.fillStyle=b.c;ctx.fill();
+      if(h){ctx.strokeStyle=b.c.replace(/[\d.]+\)$/,'.9)');ctx.lineWidth=1.2;ctx.stroke();}
+      if(animP>.45){
+        const fa=Math.min(1,(animP-.45)*2);
+        ctx.save();ctx.globalAlpha=fa;
+        ctx.fillStyle='rgba(24,20,12,.88)';ctx.textAlign='center';
+        ctx.font=`600 ${Math.round(8*Math.min(animP*1.3,1))}px 'Noto Sans SC',sans-serif`;
+        ctx.fillText(b.name,b.cx*W,b.cy*H-1);
+        ctx.font=`400 ${Math.round(7*Math.min(animP*1.3,1))}px 'Noto Sans SC',sans-serif`;
+        ctx.fillText(Math.round(b.pct*100)+'%',b.cx*W,b.cy*H+9);
+        ctx.restore();
+      }
+    });
+    if(animP<1) requestAnimationFrame(drawMap);
+    else ready=true;
+  }
+
+  function redraw(){
+    if(!ready) return;
+    const ctx=cv.getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(42,95,114,.06)';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(138,109,44,.06)';ctx.lineWidth=.4;
+    for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(W*i/4,0);ctx.lineTo(W*i/4,H);ctx.stroke();}
+    for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(0,H*i/3);ctx.lineTo(W,H*i/3);ctx.stroke();}
+    lands.forEach(land=>{
+      ctx.beginPath();land.pts.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));
+      ctx.closePath();ctx.fillStyle='rgba(196,184,158,.55)';ctx.fill();
+      ctx.strokeStyle='rgba(138,109,44,.35)';ctx.lineWidth=.5;ctx.stroke();
+    });
+    const maxR=Math.min(W,H)*.16;
+    bubbles.forEach((b,i)=>{
+      const r=Math.sqrt(b.pct)*maxR,h=hov===i;
+      ctx.beginPath();ctx.arc(b.cx*W,b.cy*H,r*(h?1.1:1),0,Math.PI*2);
+      ctx.fillStyle=b.c;ctx.fill();
+      if(h){ctx.strokeStyle=b.c.replace(/[\d.]+\)$/,'.9)');ctx.lineWidth=1.2;ctx.stroke();}
+      ctx.save();ctx.fillStyle='rgba(24,20,12,.88)';ctx.textAlign='center';
+      ctx.font=`600 8px 'Noto Sans SC',sans-serif`;ctx.fillText(b.name,b.cx*W,b.cy*H-1);
+      ctx.font=`400 7px 'Noto Sans SC',sans-serif`;ctx.fillText(Math.round(b.pct*100)+'%',b.cx*W,b.cy*H+9);
+      ctx.restore();
+    });
+  }
+
+  cv.addEventListener('mousemove',e=>{
+    const rect=cv.getBoundingClientRect(),ar=A4.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(W/rect.width),my=(e.clientY-rect.top)*(H/rect.height);
+    const maxR=Math.min(W,H)*.16;hov=-1;
+    bubbles.forEach((b,i)=>{const r=Math.sqrt(b.pct)*maxR;
+      if(Math.hypot(mx-b.cx*W,my-b.cy*H)<r){hov=i;
+        tip.style.display='block';
+        tip.style.left=Math.min(rect.left-ar.left+b.cx*W+r+4, ar.width-170)+'px';
+        tip.style.top=(rect.top-ar.top+b.cy*H-30)+'px';
+        tip.textContent=b.note;}
+    });
+    if(hov<0) tip.style.display='none';
+    redraw();
+  });
+  cv.addEventListener('mouseleave',()=>{hov=-1;tip.style.display='none';redraw();});
+
+  const obs=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting){requestAnimationFrame(drawMap);obs.disconnect();}});},{threshold:.2});
+  obs.observe(cv);
+  new ResizeObserver(()=>{resize();animP=0;ready=false;requestAnimationFrame(drawMap);}).observe(cv);
+  resize();
+})();
+</script>
+</body>
+</html>
